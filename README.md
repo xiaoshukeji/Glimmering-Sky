@@ -62,7 +62,7 @@
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/YOUR_ORG/linglang-sky-ocr.git
+git clone https://github.com/xiaoshukeji/linglang-sky-ocr.git
 cd linglang-sky-ocr
 
 # 2. 上传到服务器
