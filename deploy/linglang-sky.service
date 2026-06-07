@@ -1,0 +1,58 @@
+[Unit]
+Description=琳琅天穹 AI-OCR 平台
+Documentation=https://github.com/linglang-sky
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/linglang-sky/backend
+Environment=PATH=/opt/linglang-sky/backend/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=PYTHONUNBUFFERED=1
+Environment=OMP_NUM_THREADS=2
+Environment=MKL_NUM_THREADS=2
+Environment=OPENBLAS_NUM_THREADS=2
+Environment=PYTHONOPTIMIZE=1
+
+# 启动命令（2 workers，低配置优化）
+ExecStart=/opt/linglang-sky/backend/venv/bin/uvicorn main:app \
+    --host 127.0.0.1 \
+    --port 6995 \
+    --workers 2 \
+    --limit-concurrency 20 \
+    --limit-max-requests 1000 \
+    --timeout-keep-alive 30 \
+    --log-level warning
+
+# 自动重启
+Restart=always
+RestartSec=5
+StartLimitInterval=60
+StartLimitBurst=5
+
+# 内存限制
+MemoryMax=1G
+MemoryHigh=900M
+CPUQuota=150%
+
+# 日志
+StandardOutput=append:/opt/linglang-sky/logs/backend.log
+StandardError=append:/opt/linglang-sky/logs/backend_error.log
+
+# 安全加固
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/linglang-sky
+ReadOnlyPaths=/usr/lib /usr/share
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+
+[Install]
+WantedBy=multi-user.target

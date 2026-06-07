@@ -1,0 +1,16 @@
+# 琳琅天穹 AI-OCR 桌面版 — 核心依赖
+# 树融创新科技集团
+
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+sqlalchemy>=2.0.23
+aiosqlite>=0.19.0
+Pillow>=10.0.0
+httpx>=0.25.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+aiofiles>=23.0.0
+
+# ====== OCR 引擎（首次使用时自动安装） ======
+# 桌面版不内置 PaddleOCR，首次使用 OCR 功能时自动 pip install
